@@ -1,0 +1,6 @@
+﻿本次补充仅针对 OpenAHU 当前演示档案；新增值经用户授权合理编造，不代表真实学籍、成绩或考试安排。
+新增 student_profiles（个人补充资料）、course_details（课程类型）、exam_seats（学生独立考试座位）三张表。核心表及 tStud/tCourse/tScore/教师等导入表保留，不做导入关联，不覆盖已有非空成绩。
+当前演示档案的课程类型、成绩、绩点、考试时间/地点/座位、个人身份及住宿资料已补齐。成绩绩点的补充规则只用于演示，不代表学校绩点算法。
+脚本：源码/sqlserver/04_Complete_Demo_Data.sql，可重复执行。
+数据库备份已通过 CHECKSUM 和 RESTORE VERIFYONLY 验证，位置：C:/Program Files/Microsoft SQL Server/MSSQL17.MSSQLSERVER/MSSQL/Backup/OpenAHU_CampusDemo_before_completion_20261127_01.bak
+验证：实际 SQL Server 接口读写、课程持久化、真实数据业务页离屏渲染、33项行为检查、数据库约束与脚本重复执行。

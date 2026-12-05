@@ -1,0 +1,59 @@
+﻿<UserControl x:Class="OpenAHU.Desktop.Features.Timetable.TimetableView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:OpenAHU.Desktop.Features.Timetable" xmlns:ui="clr-namespace:OpenAHU.Desktop.Features.Common" FontSize="14" Background="#FBFDFF" Foreground="#202C34">
+    <UserControl.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/OpenAHU.Desktop.Features;component/Common/FeatureStyles.xaml"/></ResourceDictionary.MergedDictionaries><ControlTemplate x:Key="CourseCardTemplate" TargetType="Button"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7"><ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.86"/></Trigger><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Opacity" Value="0.8"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ResourceDictionary></UserControl.Resources>
+    <Grid Margin="28,26">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal"><ui:CampusIcon Kind="timetable" Width="32" Height="32" Stroke="#129DA9" Margin="0,0,16,0"/><TextBlock Text="我的课表" Style="{StaticResource PageTitle}" /></StackPanel>
+        <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource PageStatus}" />
+        <StackPanel Grid.Row="2" IsEnabled="{Binding IsIdle}">
+            <Grid IsEnabled="{Binding CanChangeFilters}" Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><ContentControl Content="{Binding}" ContentTemplate="{StaticResource TermSelector}"/><StackPanel Grid.Column="1" Orientation="Horizontal"><Button Content="编辑选中课程" Command="{Binding EditCommand}" Background="#EAF4F8" Foreground="#2B6F84"/><Button Click="Couple_Click" Background="#F7EAF0" Foreground="#A34F74" FontSize="15" FontWeight="SemiBold" Padding="20,11" ToolTip="叠加两人的课表，查看共同上课时段"><Button.Content><StackPanel Orientation="Horizontal"><Path Data="M12,21 C-7,9 1,-4 12,5 C23,-4 31,9 12,21 Z" Width="18" Height="18" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,9,0"><Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#F0A1B9" Offset="0"/><GradientStop Color="#C96B98" Offset="1"/></LinearGradientBrush></Path.Fill></Path><TextBlock Text="{Binding CoupleButtonText}" VerticalAlignment="Center"/></StackPanel></Button.Content><Button.Template><ControlTemplate TargetType="Button"><Border x:Name="CoupleFace" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="0" CornerRadius="12" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="CoupleFace" Property="Background" Value="#F0DCE8"/><Setter TargetName="CoupleFace" Property="BorderBrush" Value="#CB96B3"/></Trigger><Trigger Property="IsPressed" Value="True"><Setter TargetName="CoupleFace" Property="Background" Value="#EACBDE"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Button.Template></Button><Button Content="＋ 新增本地课程" Command="{Binding NewCommand}" Padding="22,10" FontSize="16"/></StackPanel></Grid>
+            <ListBox ItemsSource="{Binding Weeks}" SelectedItem="{Binding SelectedWeek}" BorderThickness="0" Background="Transparent" Margin="0,8,0,22" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled">
+                <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem"><Setter Property="Padding" Value="10,9"/><Setter Property="Margin" Value="0,0,4,0"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><Border x:Name="Week" CornerRadius="6" BorderBrush="#D6E4EE" BorderThickness="1" Background="#F7FBFE" Padding="{TemplateBinding Padding}"><TextBlock Text="{Binding StringFormat=第{0}周}" /></Border><ControlTemplate.Triggers><Trigger Property="IsSelected" Value="True"><Setter TargetName="Week" Property="Background" Value="#109DA8"/><Setter Property="Foreground" Value="White"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style></ListBox.ItemContainerStyle>
+            </ListBox>
+
+        </StackPanel>
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+            <ScrollViewer x:Name="ScheduleScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" HorizontalContentAlignment="Stretch"><Grid x:Name="ScheduleGrid" MinWidth="760" Width="{Binding ViewportWidth, ElementName=ScheduleScroll}" /></ScrollViewer>
+
+        </Grid>
+<Border Grid.Row="0" Grid.RowSpan="4" Background="#FBFDFF" Visibility="{Binding IsEditing, Converter={StaticResource BoolVisibility}}" IsEnabled="{Binding IsIdle}">
+ <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="2,0,12,20"><StackPanel MaxWidth="1080" HorizontalAlignment="Stretch" TextElement.FontFamily="Microsoft YaHei UI" TextElement.Foreground="#244359">
+  <TextBlock Text="我的课表  ›  课程管理" Foreground="#7890A4" FontSize="13" Margin="0,0,0,18"/>
+  <TextBlock Text="{Binding Editor.Title}" Style="{StaticResource PageTitle}"/>
+  <TextBlock Text="{Binding Editor.ScopeHint}" Foreground="#7890A4" FontSize="13" Margin="0,-4,0,16"/>
+  <ContentControl Content="{Binding}" ContentTemplate="{StaticResource PageStatus}"/>
+  <Border Background="White" BorderBrush="#D7E5EF" BorderThickness="1" CornerRadius="16" Padding="28,22"><Border.Resources>
+   <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}"><Setter Property="FontFamily" Value="Microsoft YaHei UI"/><Setter Property="FontSize" Value="15"/><Setter Property="Foreground" Value="#244359"/><Setter Property="Padding" Value="14,0"/><Setter Property="Height" Value="44"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="Field" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8"><ScrollViewer x:Name="PART_ContentHost"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Field" Property="BorderBrush" Value="#3D9DBA"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter><Setter Property="Margin" Value="0"/><Setter Property="MinHeight" Value="44"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+   <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}"><Setter Property="FontFamily" Value="Microsoft YaHei UI"/><Setter Property="FontSize" Value="15"/><Setter Property="MinHeight" Value="44"/></Style>
+   </Border.Resources><Grid>
+   <Grid.ColumnDefinitions><ColumnDefinition Width="118"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Grid.RowDefinitions><RowDefinition Height="64"/><RowDefinition Height="64"/><RowDefinition Height="64"/><RowDefinition Height="64"/><RowDefinition Height="Auto" MinHeight="112"/><RowDefinition Height="64"/><RowDefinition Height="Auto" MinHeight="86"/><RowDefinition Height="68"/></Grid.RowDefinitions>
+   <TextBlock Grid.Row="0" Text="课程名称 *" FontSize="15" FontWeight="SemiBold" VerticalAlignment="Center"/>
+   <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding Editor.Name, UpdateSourceTrigger=PropertyChanged}" MaxLength="120" VerticalAlignment="Center" AutomationProperties.Name="课程名称"/>
+   <TextBlock Grid.Row="1" Text="授课教师" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+   <TextBox Grid.Row="1" Grid.Column="1" Text="{Binding Editor.Teacher, UpdateSourceTrigger=PropertyChanged}" MaxLength="100" VerticalAlignment="Center" AutomationProperties.Name="教师"/>
+   <TextBlock Grid.Row="2" Text="上课地点" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+   <TextBox Grid.Row="2" Grid.Column="1" Text="{Binding Editor.Location, UpdateSourceTrigger=PropertyChanged}" MaxLength="150" VerticalAlignment="Center" AutomationProperties.Name="地点"/>
+   <TextBlock Grid.Row="3" Text="星期" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+   <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{x:Static local:CourseEditorViewModel.Days}" DisplayMemberPath="Name" SelectedValuePath="Value" SelectedValue="{Binding Editor.Day}" VerticalAlignment="Center" Margin="0" AutomationProperties.Name="上课星期"/>
+   <TextBlock Grid.Row="4" Text="上课节次 *" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+   <Grid Grid.Row="4" Grid.Column="1" Margin="0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="30"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#F4F9FD" BorderBrush="#DCE8F1" BorderThickness="1" CornerRadius="10" Padding="12,9"><StackPanel><TextBlock Text="开始节次" FontSize="12" Foreground="#6D879B" Margin="0,0,0,7"/><ComboBox ItemsSource="{x:Static local:CourseEditorViewModel.Sections}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Editor.StartSection}" Margin="0" AutomationProperties.Name="开始节次"/></StackPanel></Border>
+    <TextBlock Grid.Column="1" Text="至" Foreground="#8DA2B3" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Border Grid.Column="2" Background="#F4F9FD" BorderBrush="#DCE8F1" BorderThickness="1" CornerRadius="10" Padding="12,9"><StackPanel><TextBlock Text="结束节次" FontSize="12" Foreground="#6D879B" Margin="0,0,0,7"/><ComboBox ItemsSource="{x:Static local:CourseEditorViewModel.Sections}" DisplayMemberPath="Label" SelectedValuePath="Value" SelectedValue="{Binding Editor.EndSection}" Margin="0" AutomationProperties.Name="结束节次"/></StackPanel></Border>
+   </Grid>
+   <TextBlock Grid.Row="5" Text="上课周次 *" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+   <TextBox Grid.Row="5" Grid.Column="1" Text="{Binding Editor.Weeks, UpdateSourceTrigger=PropertyChanged}" MaxLength="300" ToolTip="例如：1-16 或 1-8,10-16" VerticalAlignment="Center" AutomationProperties.Name="上课周次"/>
+   <TextBlock Grid.Row="6" Text="课程配色" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+   <local:CourseColorSelector Grid.Row="6" Grid.Column="1" Columns="8" MaxWidth="720" HorizontalAlignment="Left" SelectedColor="{Binding Editor.SelectedColor, Mode=TwoWay}"/>
+   <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center"><Button Content="取消" Command="{Binding CancelEditCommand}" Background="#EDF4F9" Foreground="#52728B" Padding="26,10"/><Button Content="保存课程" Command="{Binding SaveCommand}" Padding="32,10" Margin="0,4,0,4" IsDefault="True"/></StackPanel>
+  </Grid></Border>
+ </StackPanel></ScrollViewer>
+</Border>
+    </Grid>
+</UserControl>
+

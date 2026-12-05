@@ -1,0 +1,79 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/OpenAHU.Desktop.Features;component/Common/ScrollStyles.xaml"/></ResourceDictionary.MergedDictionaries>
+    <BooleanToVisibilityConverter x:Key="BoolVisibility" />
+    <Style x:Key="CellText" TargetType="TextBlock">
+        <Setter Property="Margin" Value="16,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style x:Key="StatusMessage" TargetType="TextBlock">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,4,0,0" />
+        <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed" /></Trigger></Style.Triggers>
+    </Style>
+    <Style x:Key="PageTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="#103454" />
+        <Setter Property="Margin" Value="0,0,0,14" />
+    </Style>
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="#119FA8" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border CornerRadius="7" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" /></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value="0.85" /></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.45" /></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+        <Setter Property="Padding" Value="14,7" />
+        <Setter Property="Margin" Value="0,4,10,4" />
+        <Setter Property="MinHeight" Value="34" />
+    </Style>
+    <Style TargetType="TextBox">
+        <Setter Property="BorderBrush" Value="#BDCEDD" />
+        <Setter Property="Background" Value="White" />
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="7"><ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" /></Border></ControlTemplate></Setter.Value></Setter>
+        <Setter Property="Padding" Value="8,6" />
+        <Setter Property="Margin" Value="0,4,0,10" />
+        <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style TargetType="ComboBox">
+        <Setter Property="Background" Value="White"/><Setter Property="Foreground" Value="#173B55"/><Setter Property="BorderBrush" Value="#C8D8E8"/><Setter Property="MinHeight" Value="42"/><Setter Property="FontSize" Value="15"/><Setter Property="Margin" Value="0,0,12,0"/><Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid>
+          <ToggleButton x:Name="Toggle" Focusable="False" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="Outline" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8"><Path Data="M0,0 L5,5 10,0" Stroke="#486780" StrokeThickness="1.5" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,16,0"/></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Outline" Property="BorderBrush" Value="#65A8CA"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton>
+          <ContentPresenter Margin="14,8,40,8" VerticalAlignment="Center" IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}" ContentStringFormat="{TemplateBinding SelectionBoxItemStringFormat}"/>
+          <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide"><Border Background="White" BorderBrush="#D5E2EC" BorderThickness="1" CornerRadius="8" Padding="5" MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"><ScrollViewer MaxHeight="300"><ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup>
+        </Grid><ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="12,9"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="Item" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Item" Property="Background" Value="#E8F4FC"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Item" Property="Background" Value="#DDEFF9"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="DataGridColumnHeader"><Setter Property="Background" Value="#E1F1FB" /><Setter Property="Foreground" Value="#103454" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="Padding" Value="12" /></Style>
+    <Style TargetType="DataGrid">
+        <Setter Property="AutoGenerateColumns" Value="False" />
+        <Setter Property="IsReadOnly" Value="True" />
+        <Setter Property="CanUserAddRows" Value="False" />
+        <Setter Property="CanUserDeleteRows" Value="False" />
+        <Setter Property="SelectionMode" Value="Single" />
+        <Setter Property="HeadersVisibility" Value="Column" />
+        <Setter Property="GridLinesVisibility" Value="All" /><Setter Property="VerticalGridLinesBrush" Value="#E1EAF2" /><Setter Property="Background" Value="White" /><Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalGridLinesBrush" Value="#E5EBEF" />
+        <Setter Property="AlternatingRowBackground" Value="#FBFDFF" />
+        <Setter Property="RowHeight" Value="52" />
+        <Setter Property="ColumnHeaderHeight" Value="48" />
+        <Setter Property="BorderBrush" Value="#D7E1E7" />
+        <Setter Property="MinHeight" Value="120" />
+    </Style>
+    <DataTemplate x:Key="PageStatus">
+        <StackPanel Margin="0,0,0,4">
+            <StackPanel Orientation="Horizontal" Margin="0">
+                <TextBlock Text="正在加载本地数据…" VerticalAlignment="Center" Visibility="{Binding IsBusy, Converter={StaticResource BoolVisibility}}" />
+            </StackPanel>
+            <TextBlock Text="{Binding Error}" Style="{StaticResource StatusMessage}" Foreground="#A12222" AutomationProperties.LiveSetting="Assertive" />
+            <TextBlock Text="{Binding Notice}" Style="{StaticResource StatusMessage}" Foreground="#245A53" AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="TermSelector">
+        <StackPanel Orientation="Horizontal" IsEnabled="{Binding IsIdle}">
+            <TextBlock Text="学期：" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center" Margin="0,0,12,0" />
+            <ComboBox Width="320" ItemsSource="{Binding Terms}" SelectedItem="{Binding SelectedTerm}" DisplayMemberPath="Name" AutomationProperties.Name="选择学期" />
+        </StackPanel>
+    </DataTemplate>
+</ResourceDictionary>

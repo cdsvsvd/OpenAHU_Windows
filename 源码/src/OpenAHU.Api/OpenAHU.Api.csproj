@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>OpenAHU.Api</RootNamespace>
+    <AssemblyName>OpenAHU.Api</AssemblyName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <!-- 依赖：API -> Application / Contracts；Infrastructure仅在Program组装服务。
+       API路由不允许直接写EF或SQL。 -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenAHU.Contracts\OpenAHU.Contracts.csproj" />
+    <ProjectReference Include="..\OpenAHU.Application\OpenAHU.Application.csproj" />
+    <ProjectReference Include="..\OpenAHU.Infrastructure\OpenAHU.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

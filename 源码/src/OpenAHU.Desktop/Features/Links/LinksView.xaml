@@ -1,0 +1,15 @@
+﻿<UserControl x:Class="OpenAHU.Desktop.Features.Links.LinksView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" FontFamily="Microsoft YaHei UI" FontSize="14" Background="#FBFDFF" Foreground="#202C34">
+    <UserControl.Resources><ResourceDictionary Source="/OpenAHU.Desktop.Features;component/Common/FeatureStyles.xaml" /></UserControl.Resources>
+    <Grid Margin="28,26">
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="*" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+        <TextBlock Text="快捷链接" Style="{StaticResource PageTitle}" />
+        <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource PageStatus}" />
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+        <ItemsControl ItemsSource="{Binding Items}" VerticalAlignment="Top"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate>
+        <Border Background="White" BorderBrush="#D4E3EE" BorderThickness="1" CornerRadius="12" Padding="22" Margin="0,0,18,20" MinHeight="170">
+        <StackPanel><TextBlock Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" Foreground="#103454" /><TextBlock Text="{Binding Category}" Foreground="#526B80" Margin="0,12,0,10" TextWrapping="Wrap" /><TextBlock TextWrapping="Wrap" FontSize="12" Foreground="#42637C" Margin="0,0,0,14"><TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Text" Value="{Binding Url}"/><Style.Triggers><DataTrigger Binding="{Binding Id}" Value="ahu-food-guide"><Setter Property="Text" Value="Excel 工作簿 · .xlsx"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock><Button Tag="{Binding Url}" Click="OpenLink_Click" HorizontalAlignment="Right"><Button.Style><Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}"><Setter Property="Content" Value="↗ 打开链接"/><Style.Triggers><DataTrigger Binding="{Binding Id}" Value="ahu-food-guide"><Setter Property="Content" Value="下载表格"/></DataTrigger></Style.Triggers></Style></Button.Style></Button></StackPanel>
+        </Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+    </Grid>
+</UserControl>

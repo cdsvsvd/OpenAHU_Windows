@@ -1,0 +1,63 @@
+安大通SQL Server测试版检查记录
+日期：2026年12月5日
+发布接口EXE：37项SQL Server集成检查通过
+客户端内部：16项检查通过
+兼容回归：原接口检查及33项页面行为检查通过
+本记录来自实际执行结果。
+
+PASS: Local SQL Server startup ready
+PASS: Provider is SQL Server
+PASS: Dedicated fictional profile
+PASS: Profile fields complete
+PASS: Five test terms isolated from existing terms
+PASS: Exactly one current term
+PASS: Ten current-term courses
+PASS: All 42 course grade records loaded
+PASS: Failing grade fixture
+PASS: Unpublished grade remains null
+PASS: Passing boundary fixture
+PASS: Maximum grade fixture
+PASS: Grade code, category and details populated
+PASS: Six exam scenarios
+PASS: Five exams include dates, rooms and seats
+PASS: Unscheduled exam sorts last
+PASS: Odd and even week fixtures
+PASS: Create course stored through SQL API
+PASS: local/courses rejects invalid request with HTTP 409
+PASS: Edit excludes own course from conflict check
+PASS: local/courses rejects invalid request with HTTP 400
+PASS: Own security code is random seven-digit number
+PASS: test-sharing/bind rejects invalid request with HTTP 400
+PASS: 1234567 loads eight virtual partner courses
+PASS: Virtual partner access granted
+PASS: Virtual partner includes overlapping courses
+PASS: Virtual courses have complete schedule fields
+PASS: Created course survives restart
+PASS: Own security code survives restart
+PASS: Demo binding survives restart
+PASS: Permission switch blocks partner access
+PASS: test-sharing/bind rejects invalid request with HTTP 409
+PASS: Unbind clears virtual pair
+PASS: test-sharing/restore rejects invalid request with HTTP 409
+PASS: Existing default account unchanged
+PASS: Test terms hidden from original account
+PASS: test-sharing/register rejects invalid request with HTTP 404
+All SQL Server integration checks passed.
+
+PASS: Correct local test credentials accepted
+PASS: Wrong password and other accounts do not get test login
+PASS: Login window rejects wrong local password without school connection
+PASS: Client initializes home from local SQL Server
+PASS: Client displays SQL Server connection
+PASS: Home, timetable, grades, exams, resources, links and program pages registered
+PASS: Grades page displays all terms and 42 entries
+PASS: Fictional statistics are labelled correctly
+PASS: Test resource folders initialized
+PASS: Program report includes SQL course detail table
+PASS: Client obtains persistent random own security code
+PASS: Actual client adapter loads eight virtual courses with 1234567
+PASS: Timetable combines ten own and eight partner courses
+PASS: Male view renders virtual partner courses as female rose cards
+PASS: Female view renders virtual partner courses as male blue cards
+PASS: Returning to normal mode restores own timetable
+Desktop SQL checks passed: 16
